@@ -767,9 +767,9 @@ mongorestore --uri="mongodb://user:pass@host:27017" --gzip /backup/20250101/
 mongorestore --uri="..." --nsInclude="mydb.orders" /backup/20250101/`)}
 </div>
 <div class="tut-section" id="mg-k8s">
-${h2('mg-k8s','☸️','Kubernetes — MongoDB Community Operator')}
+${h2('mg-k8s','☸️','Kubernetes — MongoDB Controllers for Kubernetes')}
 ${cb('bash',`helm repo add mongodb https://mongodb.github.io/helm-charts
-helm install community-operator mongodb/community-operator -n mongodb --create-namespace`)}
+helm upgrade --install mongodb-kubernetes mongodb/mongodb-kubernetes -n mongodb --create-namespace`)}
 ${cb('yaml',`apiVersion: mongodbcommunity.mongodb.com/v1
 kind: MongoDBCommunity
 metadata:
@@ -778,7 +778,7 @@ metadata:
 spec:
   members: 3
   type: ReplicaSet
-  version: "7.0.4"
+  version: "8.0.17"
   security:
     authentication:
       modes: ["SCRAM"]
@@ -2105,8 +2105,8 @@ curl -ku admin:Admin@1234! https://localhost:9200/_cluster/health?pretty`)}
 <div class="tut-section" id="os-concepts">
 ${h2('os-concepts','🔄','OpenSearch vs Elasticsearch')}
 ${table(['Feature','OpenSearch','Elasticsearch'],
-[['License','Apache 2.0','SSPL / Elastic License 2.0'],
-['Security plugin','Free built-in','Paid X-Pack subscription'],
+[['License','Apache 2.0','AGPLv3 / SSPL / Elastic License 2.0'],
+['Security plugin','Free built-in','Basic security free; advanced features paid'],
 ['ML/AI features','ML Commons (free)','Paid subscription'],
 ['k-NN vector search','Built-in','Available (newer versions)'],
 ['API compatibility','ES 7.x compatible','N/A'],

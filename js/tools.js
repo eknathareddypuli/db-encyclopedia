@@ -1324,8 +1324,8 @@ spec:
           requests: { storage: 30Gi }
   proxy:
     router: { enabled: true, size: 2 }`, checks:['kubectl get ps mysql-cluster -n databases','kubectl get pods -n databases -l app.kubernetes.io/name=mysql-cluster'] },
-  mongodb:{ op:'MongoDB Community Operator', install:`helm repo add mongodb https://mongodb.github.io/helm-charts
-helm install community-operator mongodb/community-operator -n mongodb --create-namespace`, cr:`apiVersion: mongodbcommunity.mongodb.com/v1
+  mongodb:{ op:'MongoDB Controllers for Kubernetes', install:`helm repo add mongodb https://mongodb.github.io/helm-charts
+helm upgrade --install mongodb-kubernetes mongodb/mongodb-kubernetes -n mongodb --create-namespace`, cr:`apiVersion: mongodbcommunity.mongodb.com/v1
 kind: MongoDBCommunity
 metadata:
   name: mongodb-rs
@@ -1333,7 +1333,7 @@ metadata:
 spec:
   members: 3
   type: ReplicaSet
-  version: "7.0.4"
+  version: "8.0.17"
   security:
     authentication: { modes: ["SCRAM"] }
   users:

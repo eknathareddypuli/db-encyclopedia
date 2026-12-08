@@ -32,11 +32,6 @@
     // Keep mobile browser chrome in step with the page
     var meta = document.querySelector('meta[name="theme-color"]');
     if(meta) meta.setAttribute('content', t === LIGHT ? '#ffffff' : '#0a0e1a');
-    // The visitor badge is a third-party SVG whose colours are baked into
-    // the URL, so it must be re-fetched to match the new theme.
-    if(typeof window.refreshVisitorBadge === 'function'){
-      try{ window.refreshVisitorBadge(); }catch(e){}
-    }
     return t;
   }
 

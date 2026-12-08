@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DB Encyclopedia — eknathalabs.com</title>
+<title>DB Encyclopedia — databases, animations and incident playbooks | EknathaLabs</title>
+<meta name="description" content="Free database reference for DevOps and platform engineers: 44 databases, step-through animations, incident playbooks, real outage case studies, quizzes and tools. Works offline.">
+<link rel="canonical" href="https://db.eknathalabs.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DB Encyclopedia by EknathaLabs">
+<meta property="og:description" content="Animations, incident playbooks and real outage case studies for 44 databases. Free and offline.">
+<meta property="og:url" content="https://db.eknathalabs.com/">
+<meta property="og:image" content="https://db.eknathalabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0e1a">
 <!-- Set theme BEFORE first paint to avoid a flash of the wrong theme.
      Must stay inline and stay above the stylesheet. -->
@@ -17,34 +26,34 @@
 })();
 </script>
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">⬡ <span>eknathalabs</span> / db</a>
+  <a href="#home" class="nav-logo">⬡ <span>eknathalabs</span> / db</a>
 
   <button class="nav-burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
 
   <ul class="nav-links" id="nav-links">
-    <li><a href="#encyclopedia">Databases</a></li>
-    <li><a href="#compare">Compare</a></li>
-
     <li class="nav-drop">
-      <button class="nav-drop-btn" type="button" aria-expanded="false">Explore <span class="nav-caret">▾</span></button>
+      <button class="nav-drop-btn" type="button" aria-expanded="false" data-nav="explore">Explore <span class="nav-caret">▾</span></button>
       <div class="nav-drop-menu">
+        <a href="#encyclopedia"><span class="nd-i">🗄️</span> Databases</a>
         <a href="#universe"><span class="nd-i">🌌</span> Universe</a>
+        <a href="#compare"><span class="nd-i">📊</span> Compare</a>
         <a href="#cloud"><span class="nd-i">☁️</span> Cloud Services</a>
         <a href="#k8s"><span class="nd-i">⎈</span> Kubernetes</a>
         <a href="#glossary"><span class="nd-i">📖</span> Glossary</a>
       </div>
     </li>
-
     <li class="nav-drop">
-      <button class="nav-drop-btn" type="button" aria-expanded="false">Learn <span class="nav-caret">▾</span></button>
+      <button class="nav-drop-btn" type="button" aria-expanded="false" data-nav="learn">Learn <span class="nav-caret">▾</span></button>
       <div class="nav-drop-menu">
+        <a href="#animations"><span class="nd-i">🎬</span> Animations</a>
         <a href="#isolation"><span class="nd-i">⚖️</span> Isolation Lab</a>
         <a href="#tutorials"><span class="nd-i">🎓</span> Tutorials</a>
         <a href="#cheatsheets"><span class="nd-i">📋</span> Cheatsheets</a>
@@ -53,23 +62,33 @@
         <a href="#daily-challenge"><span class="nd-i">🔥</span> Daily Challenge</a>
       </div>
     </li>
-
     <li class="nav-drop">
-      <button class="nav-drop-btn" type="button" aria-expanded="false">Tools <span class="nav-caret">▾</span></button>
+      <button class="nav-drop-btn" type="button" aria-expanded="false" data-nav="incidents">Incidents <span class="nav-caret">▾</span></button>
+      <div class="nav-drop-menu">
+        <a href="#playbooks"><span class="nd-i">🚨</span> Playbooks</a>
+        <a href="#realworld"><span class="nd-i">🌍</span> Real-world Incidents</a>
+        <a href="#labs"><span class="nd-i">💥</span> Break-it Labs</a>
+        <a href="#zero-downtime"><span class="nd-i">🔁</span> Zero-downtime Changes</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <button class="nav-drop-btn" type="button" aria-expanded="false" data-nav="tools">Tools <span class="nav-caret">▾</span></button>
       <div class="nav-drop-menu">
         <a href="#wizard"><span class="nd-i">🧭</span> Decision Wizard</a>
         <a href="#advisor"><span class="nd-i">✨</span> AI Advisor</a>
         <a href="#tools"><span class="nd-i">🛠</span> All Tools</a>
         <a href="#datatype-picker"><span class="nd-i">🏷</span> Data Type Picker</a>
         <a href="#query-explainer"><span class="nd-i">🔍</span> Query Explainer</a>
+        <a href="#terraform"><span class="nd-i">🧱</span> Terraform Starters</a>
       </div>
     </li>
+    <li><button type="button" id="pal-open" class="pal-open" aria-label="Search everything">🔍 <kbd>Ctrl K</kbd></button></li>
 
     <li class="nav-sep" aria-hidden="true"></li>
 
     <li class="nav-meta">
       <span id="vc-mount" class="vc-mount"></span>
-      <span id="net-badge" class="nav-tag" title="Works fully offline">✦ Offline</span>
+      <span id="net-badge" class="nav-tag" title="Works offline after the first visit">● Online</span>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch theme"></button>
       <a href="https://eknathalabs.com" target="_blank" rel="noopener" class="nav-home" title="eknathalabs.com">↗</a>
     </li>
@@ -77,7 +96,7 @@
 </nav>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="home" data-view="home">
   <div class="hero-orb orb1"></div>
   <div class="hero-orb orb2"></div>
   <div class="hero-orb orb3"></div>
@@ -85,24 +104,24 @@
   <h1>DB Encyclopedia</h1>
   <p class="hero-sub">Every database. Every pattern. Every command. The complete reference for DevOps & Platform Engineers.</p>
   <div class="hero-stats">
-    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Databases</div></div>
-    <div class="stat"><div class="stat-num">8</div><div class="stat-label">Categories</div></div>
-    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Commands</div></div>
-    <div class="stat"><div class="stat-num">4</div><div class="stat-label">Learning Paths</div></div>
+    <div class="stat"><div class="stat-num" data-stat="databases">44</div><div class="stat-label">Databases</div></div>
+    <div class="stat"><div class="stat-num" data-stat="animations">8</div><div class="stat-label">Animations</div></div>
+    <div class="stat"><div class="stat-num" data-stat="playbooks">12</div><div class="stat-label">Playbooks</div></div>
+    <div class="stat"><div class="stat-num" data-stat="incidents">13</div><div class="stat-label">Real Incidents</div></div>
   </div>
   <div class="hero-cta">
     <a href="#encyclopedia" class="btn btn-primary">🔍 Explore Databases</a>
+    <a href="#animations" class="btn btn-outline">🎬 Watch how they work</a>
+    <a href="#playbooks" class="btn btn-outline">🚨 Something is broken</a>
     <a href="#wizard" class="btn btn-outline">⚡ Which DB for me?</a>
   </div>
-  <div class="scroll-hint">↓ scroll to explore</div>
 </section>
 
-<div class="divider"></div>
 
 <!-- UNIVERSE MAP -->
-<section id="universe">
+<section id="universe" data-view="explore">
   <div class="section-header">
-    <div class="section-label">01 — Categories</div>
+    <div class="section-label">Categories</div>
     <h2 class="section-title">The Database Universe</h2>
     <p class="section-desc">Ten major families of databases. Click any category to filter the encyclopedia below.</p>
   </div>
@@ -165,12 +184,11 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- ENCYCLOPEDIA -->
-<section id="encyclopedia">
+<section id="encyclopedia" data-view="explore">
   <div class="section-header">
-    <div class="section-label">02 — Encyclopedia</div>
+    <div class="section-label">Encyclopedia</div>
     <h2 class="section-title">Database Profiles</h2>
     <p class="section-desc">Click any card to expand full details, use cases, and K8s deployment info.</p>
   </div>
@@ -186,15 +204,15 @@
     <button class="filter-tag" onclick="filterTag(this,'k8s')">K8s Operator</button>
     <button class="filter-tag" onclick="filterTag(this,'open')">Open Source</button>
   </div>
+  <div class="db-count" id="db-count" aria-live="polite"></div>
   <div class="db-grid" id="db-grid"></div>
 </section>
 
-<div class="divider"></div>
 
 <!-- COMPARISON MATRIX -->
-<section id="compare">
+<section id="compare" data-view="explore">
   <div class="section-header">
-    <div class="section-label">03 — Compare</div>
+    <div class="section-label">Compare</div>
     <h2 class="section-title">Feature Comparison Matrix</h2>
     <p class="section-desc">Compare key databases across critical attributes. Click headers to sort.</p>
   </div>
@@ -208,14 +226,14 @@
     <table class="matrix-table" id="matrix-table">
       <thead>
         <tr>
-          <th onclick="sortMatrix('name')">Database ↕</th>
-          <th onclick="sortMatrix('type')">Type ↕</th>
-          <th>ACID</th>
-          <th>H-Scale</th>
-          <th>K8s Op.</th>
-          <th>Cloud</th>
-          <th>Open Src</th>
-          <th onclick="sortMatrix('best')">Best For ↕</th>
+          <th data-sort="name" aria-sort="none"><button type="button" onclick="sortMatrix('name')">Database ↕</button></th>
+          <th data-sort="type" aria-sort="none"><button type="button" onclick="sortMatrix('type')">Type ↕</button></th>
+          <th data-sort="acid" aria-sort="none"><button type="button" onclick="sortMatrix('acid')">ACID ↕</button></th>
+          <th data-sort="hscale" aria-sort="none"><button type="button" onclick="sortMatrix('hscale')">H-Scale ↕</button></th>
+          <th data-sort="k8s" aria-sort="none"><button type="button" onclick="sortMatrix('k8s')">K8s Op. ↕</button></th>
+          <th data-sort="cloud" aria-sort="none"><button type="button" onclick="sortMatrix('cloud')">Cloud ↕</button></th>
+          <th data-sort="open" aria-sort="none"><button type="button" onclick="sortMatrix('open')">Open Src ↕</button></th>
+          <th data-sort="best" aria-sort="none"><button type="button" onclick="sortMatrix('best')">Best For ↕</button></th>
         </tr>
       </thead>
       <tbody id="matrix-body"></tbody>
@@ -223,12 +241,11 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- DECISION WIZARD -->
-<section id="wizard">
+<section id="wizard" data-view="tools">
   <div class="section-header">
-    <div class="section-label">04 — Wizard</div>
+    <div class="section-label">Wizard</div>
     <h2 class="section-title">Which Database Should I Use?</h2>
     <p class="section-desc">Answer 5 questions and get a tailored database recommendation.</p>
   </div>
@@ -238,12 +255,11 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- CLOUD MAP -->
-<section id="cloud">
+<section id="cloud" data-view="explore">
   <div class="section-header">
-    <div class="section-label">05 — Cloud</div>
+    <div class="section-label">Cloud</div>
     <h2 class="section-title">Cloud Database Services</h2>
     <p class="section-desc">AWS vs Azure vs GCP — side-by-side managed database service mapping.</p>
   </div>
@@ -262,7 +278,7 @@
       <div class="cloud-service"><span class="cloud-service-name">Amazon Redshift</span><span class="cloud-service-desc">Data warehouse, columnar storage</span></div>
       <div class="cloud-service"><span class="cloud-service-name">Amazon Keyspaces</span><span class="cloud-service-desc">Cassandra compatible, serverless</span></div>
       <div class="cloud-category">Time Series</div>
-      <div class="cloud-service"><span class="cloud-service-name">Amazon Timestream</span><span class="cloud-service-desc">Purpose-built time series</span></div>
+      <div class="cloud-service"><span class="cloud-service-name">Timestream for InfluxDB</span><span class="cloud-service-desc">Managed InfluxDB. Timestream for LiveAnalytics is closed to new customers</span></div>
       <div class="cloud-category">Graph</div>
       <div class="cloud-service"><span class="cloud-service-name">Amazon Neptune</span><span class="cloud-service-desc">Property graph + SPARQL</span></div>
       <div class="cloud-category">Search</div>
@@ -277,7 +293,7 @@
       <div class="cloud-category">NoSQL / Multi-model</div>
       <div class="cloud-service"><span class="cloud-service-name">Azure Cosmos DB</span><span class="cloud-service-desc">Multi-model: SQL, Mongo, Cassandra, Gremlin</span></div>
       <div class="cloud-category">Key-Value</div>
-      <div class="cloud-service"><span class="cloud-service-name">Azure Cache for Redis</span><span class="cloud-service-desc">Enterprise Redis, managed</span></div>
+      <div class="cloud-service"><span class="cloud-service-name">Azure Managed Redis</span><span class="cloud-service-desc">Replaces Azure Cache for Redis, which is being retired (Enterprise 2027, other tiers 2028)</span></div>
       <div class="cloud-service"><span class="cloud-service-name">Azure Table Storage</span><span class="cloud-service-desc">NoSQL structured storage</span></div>
       <div class="cloud-category">Analytics</div>
       <div class="cloud-service"><span class="cloud-service-name">Azure Synapse Analytics</span><span class="cloud-service-desc">Unified analytics platform</span></div>
@@ -302,19 +318,18 @@
       <div class="cloud-category">Distributed SQL</div>
       <div class="cloud-service"><span class="cloud-service-name">Cloud Spanner</span><span class="cloud-service-desc">Globally distributed, strong consistency</span></div>
       <div class="cloud-category">Search</div>
-      <div class="cloud-service"><span class="cloud-service-name">Vertex AI Search</span><span class="cloud-service-desc">Enterprise + vector search</span></div>
+      <div class="cloud-service"><span class="cloud-service-name">Vertex AI Search</span><span class="cloud-service-desc">Enterprise + vector search. Vertex AI was rebranded Gemini Enterprise Agent Platform in 2026</span></div>
       <div class="cloud-category">Graph</div>
       <div class="cloud-service"><span class="cloud-service-name">Spanner Graph</span><span class="cloud-service-desc">Graph queries on Spanner</span></div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- K8S SECTION -->
-<section id="k8s">
+<section id="k8s" data-view="explore">
   <div class="section-header">
-    <div class="section-label">06 — Kubernetes</div>
+    <div class="section-label">Kubernetes</div>
     <h2 class="section-title">Databases on Kubernetes</h2>
     <p class="section-desc">Production-grade database operators, patterns, and StatefulSet strategies for K8s.</p>
   </div>
@@ -338,9 +353,9 @@
     <div class="k8s-card">
       <div class="k8s-card-header">
         <span class="k8s-icon">🍃</span>
-        <div><div class="k8s-name">MongoDB</div><div class="k8s-operator">MongoDB Community Op.</div></div>
+        <div><div class="k8s-name">MongoDB</div><div class="k8s-operator">MongoDB Controllers for Kubernetes</div></div>
       </div>
-      <p class="k8s-desc">Manages ReplicaSets and Sharded clusters. TLS, SCRAM auth, persistent volumes, automated recovery. Enterprise operator adds LDAP, Ops Manager.</p>
+      <p class="k8s-desc">MCK replaces the older MongoDB Kubernetes operators. Manages replica sets, TLS, SCRAM auth and persistent volumes; Enterprise features add sharding, LDAP and Ops Manager.</p>
       <div class="k8s-tags"><span class="k8s-tag">ReplicaSet</span><span class="k8s-tag">Sharding</span><span class="k8s-tag">TLS</span></div>
     </div>
     <div class="k8s-card">
@@ -394,12 +409,20 @@
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- CHEATSHEETS -->
-<section id="cheatsheets">
+<section id="animations" data-view="learn">
   <div class="section-header">
-    <div class="section-label">07 — Cheatsheets</div>
+    <div class="section-label">Animations</div>
+    <h2 class="section-title">How Databases Really Work</h2>
+    <p class="section-desc">Eight step-through animations. Play, pause, scrub, or step with the arrow keys.</p>
+  </div>
+  <div id="anim-root" class="anim-root"></div>
+</section>
+
+<section id="cheatsheets" data-view="learn">
+  <div class="section-header">
+    <div class="section-label">Cheatsheets</div>
     <h2 class="section-title">Command Reference</h2>
     <p class="section-desc">Copy-ready commands for every major database. No fluff.</p>
   </div>
@@ -613,12 +636,11 @@ nodetool repair <span class="cheat-arg">keyspace</span></div>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- LEARNING PATHS -->
-<section id="paths">
+<section id="paths" data-view="learn">
   <div class="section-header">
-    <div class="section-label">08 — Learning</div>
+    <div class="section-label">Learning</div>
     <h2 class="section-title">Learning Paths</h2>
     <p class="section-desc">Structured paths from zero to production-ready for DevOps & Platform Engineers.</p>
   </div>
@@ -681,12 +703,11 @@ nodetool repair <span class="cheat-arg">keyspace</span></div>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- AI ADVISOR -->
-<section id="advisor">
+<section id="advisor" data-view="tools">
   <div class="section-header">
-    <div class="section-label">09 — AI Advisor</div>
+    <div class="section-label">AI Advisor</div>
     <h2 class="section-title">Ask the DB Advisor</h2>
     <p class="section-desc">Describe your use case — get an instant recommendation powered by a built-in offline knowledge base. No internet required.</p>
   </div>
@@ -710,12 +731,11 @@ nodetool repair <span class="cheat-arg">keyspace</span></div>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- TOOLS DIRECTORY - FULLY FUNCTIONAL OFFLINE -->
-<section id="tools">
+<section id="tools" data-view="tools">
   <div class="section-header">
-    <div class="section-label">10 — Tools</div>
+    <div class="section-label">Tools</div>
     <h2 class="section-title">DB Tools Directory</h2>
     <p class="section-desc">12 fully functional database tools — all offline, all embedded. Click any tool to open it.</p>
   </div>
@@ -736,9 +756,9 @@ nodetool repair <span class="cheat-arg">keyspace</span></div>
 
 <!-- TUTORIALS SECTION -->
 <!-- TUTORIALS SECTION -->
-<section id="tutorials" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="tutorials" data-view="learn" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">11 — Tutorials</div>
+    <div class="section-label">Tutorials</div>
     <h2 class="section-title">Full Database Tutorials</h2>
     <p class="section-desc">Complete step-by-step guides — install, configure, operate, and deploy every major database on Kubernetes.</p>
   </div>
@@ -774,9 +794,9 @@ nodetool repair <span class="cheat-arg">keyspace</span></div>
 
 
 <!-- QUERY EXPLAINER -->
-<section id="query-explainer" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="query-explainer" data-view="tools" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">12 — Query Explainer</div>
+    <div class="section-label">Query Explainer</div>
     <h2 class="section-title">SQL Query Explainer</h2>
     <p class="section-desc">Paste any SQL query and get a plain-English breakdown of every clause, what it does, indexes it needs, and potential issues.</p>
   </div>
@@ -816,12 +836,11 @@ LIMIT 20;"></textarea>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- GLOSSARY -->
-<section id="glossary" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="glossary" data-view="explore" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">13 — Glossary</div>
+    <div class="section-label">Glossary</div>
     <h2 class="section-title">Database Glossary</h2>
     <p class="section-desc">100+ database terms explained in plain English for DevOps & Platform Engineers.</p>
   </div>
@@ -840,12 +859,11 @@ LIMIT 20;"></textarea>
   <div class="glos-grid" id="glos-grid"></div>
 </section>
 
-<div class="divider"></div>
 
 <!-- ISOLATION LAB -->
-<section id="isolation" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="isolation" data-view="learn" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">14 — Isolation Lab</div>
+    <div class="section-label">Isolation Lab</div>
     <h2 class="section-title">Transaction Isolation Visualizer</h2>
     <p class="section-desc">Step through the five classic concurrency anomalies across two live transaction sessions, and watch exactly which isolation levels prevent them — and which quietly do not.</p>
   </div>
@@ -857,12 +875,11 @@ LIMIT 20;"></textarea>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- DB KNOWLEDGE QUIZ -->
-<section id="quiz" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="quiz" data-view="learn" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">15 — Quiz</div>
+    <div class="section-label">Quiz</div>
     <h2 class="section-title">DB Knowledge Quiz</h2>
     <p class="section-desc">Test your database knowledge across all categories. 200+ questions, scored, with detailed explanations.</p>
   </div>
@@ -902,12 +919,11 @@ LIMIT 20;"></textarea>
   </div>
 </section>
 
-<div class="divider"></div>
 
 <!-- DAILY DB CHALLENGE -->
-<section id="daily-challenge" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="daily-challenge" data-view="learn" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">16 — Daily Challenge</div>
+    <div class="section-label">Daily Challenge</div>
     <h2 class="section-title">Daily DB Challenge</h2>
     <p class="section-desc">One new database challenge every day. Track your streak and progress.</p>
   </div>
@@ -934,9 +950,9 @@ LIMIT 20;"></textarea>
 
 
 <!-- DATA TYPE PICKER -->
-<section id="datatype-picker" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
+<section id="datatype-picker" data-view="tools" style="max-width:1300px;margin:0 auto;padding:5rem 2rem;position:relative;z-index:1;">
   <div class="section-header">
-    <div class="section-label">17 — Data Type Picker</div>
+    <div class="section-label">Data Type Picker</div>
     <h2 class="section-title">Data Type Picker</h2>
     <p class="section-desc">Describe what you need to store and get the right column type across PostgreSQL, MySQL, MongoDB, Cassandra, and DynamoDB — with storage size, constraints, and caveats.</p>
   </div>
@@ -989,14 +1005,74 @@ LIMIT 20;"></textarea>
 </section>
 
 
-<div class="divider"></div>
+
+<section id="playbooks" data-view="incidents">
+  <div class="section-header">
+    <div class="section-label">Playbooks</div>
+    <h2 class="section-title">Incident Playbooks</h2>
+    <p class="section-desc">Symptom, diagnose, fix, prevent. Read the whole playbook before running a command in production.</p>
+  </div>
+  <div class="x-list" id="playbook-list"></div>
+</section>
+
+<section id="realworld" data-view="incidents">
+  <div class="section-header">
+    <div class="section-label">Case studies</div>
+    <h2 class="section-title">Real-world Database Incidents</h2>
+    <p class="section-desc">Publicly documented outages, data loss and security events, each with its source.</p>
+  </div>
+  <div class="filter-tags" id="incident-filters"></div>
+  <div class="x-list" id="incident-list"></div>
+</section>
+
+<section id="labs" data-view="incidents">
+  <div class="section-header">
+    <div class="section-label">Practice</div>
+    <h2 class="section-title">Break-it Labs</h2>
+    <p class="section-desc">Production is on fire. Pick a move and see what happens.</p>
+  </div>
+  <div class="x-list x-grid" id="lab-list"></div>
+</section>
+
+<section id="zero-downtime" data-view="incidents">
+  <div class="section-header">
+    <div class="section-label">Change safely</div>
+    <h2 class="section-title">Zero-downtime Changes</h2>
+    <p class="section-desc">Schema changes and major upgrades without an outage.</p>
+  </div>
+  <div class="x-list" id="zdt-list"></div>
+</section>
+
+<section id="terraform" data-view="tools">
+  <div class="section-header">
+    <div class="section-label">Infrastructure as code</div>
+    <h2 class="section-title">Terraform Starters</h2>
+    <p class="section-desc">AWS and Azure starting points. Add networking, review sizing and cost, and run terraform plan before applying.</p>
+  </div>
+  <div class="x-list" id="tf-list"></div>
+</section>
+
+<div class="cmp-tray" id="cmp-tray" hidden>
+  <span id="cmp-names"></span>
+  <button type="button" id="cmp-go">Compare</button>
+  <button type="button" id="cmp-clear">Clear</button>
+</div>
+<dialog id="cmp-dialog" class="x-dialog" aria-label="Database comparison">
+  <button type="button" id="cmp-close" class="x-close">✕ Close</button>
+  <div class="cmp-scroll"><table id="cmp-table"></table></div>
+</dialog>
+<dialog id="pal" class="x-dialog pal" aria-label="Search">
+  <input id="pal-input" type="text" placeholder="Search databases, playbooks, incidents, terms…" autocomplete="off" aria-label="Search">
+  <ul id="pal-results" role="listbox"></ul>
+</dialog>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">eknathalabs / db</div>
   <p class="footer-sub">Built with ♥ by EknathaLabs — For Everyone </p>
 
-  <p class="footer-copy">© 2026 EknathLabs — db.eknathalabs.com — All databases, all patterns, one place.</p>
+  <p class="footer-sub">No cookies, no ads, no analytics. One anonymous visit counter.</p>
+  <p class="footer-copy">© 2026 EknathaLabs — db.eknathalabs.com — All databases, all patterns, one place.</p>
 </footer>
 
 
@@ -1018,5 +1094,11 @@ LIMIT 20;"></textarea>
 <script src="js/tools.js"></script>
 <script src="js/tools/isolation-visualizer.js"></script>
 <script src="js/visitor-counter.js"></script>
+<script src="js/data/playbooks.js"></script>
+<script src="js/data/incidents.js"></script>
+<script src="js/data/engineering.js"></script>
+<script src="js/anim/scenes.js"></script>
+<script src="js/anim/player.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

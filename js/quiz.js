@@ -14,13 +14,28 @@ function selectQuizCat(btn, cat){
   quizState.category = cat;
 }
 
+function quizShuffle(list){
+  const a = [...list];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function escQuiz(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
 function startQuiz(){
   let pool = allQuizQuestions;
   if(quizState.category !== 'all'){
     pool = allQuizQuestions.filter(q => q.cat === quizState.category);
   }
   // Shuffle and take up to 15 questions
-  quizState.questions = [...pool].sort(()=>Math.random()-.5).slice(0, Math.min(15, pool.length));
+  quizState.questions = quizShuffle(pool).slice(0, Math.min(15, pool.length)).map(q => {
+    // Shuffle option order every run so position never gives the answer away
+    const order = quizShuffle(q.opts.map((_, i) => i));
+    return {...q, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans)};
+  });
   quizState.current = 0;
   quizState.score = 0;
   quizState.answered = false;
@@ -51,7 +66,7 @@ function renderQuizQuestion(){
       ${q.opts.map((opt,i) => `
         <button class="quiz-opt" onclick="answerQuiz(${i})" id="quiz-opt-${i}">
           <span class="quiz-opt-letter">${letters[i]}</span>
-          <span>${opt}</span>
+          <span>${escQuiz(opt)}</span>
         </button>`).join('')}
     </div>
     <div id="quiz-exp" style="display:none"></div>

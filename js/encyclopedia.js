@@ -16,7 +16,7 @@ function renderDB(db) {
   };
   const col = db.color || accentColors[db.category] || '#4f8ef7';
   return `
-  <div class="db-card" onclick="toggleCard(this)"
+  <div class="db-card" onclick="toggleCard(this)" role="button" tabindex="0" aria-expanded="false" data-id="${db.id}" id="db-card-${db.id}"
     data-category="${db.category}"
     data-acid="${db.acid}"
     data-cloud="${db.cloud}"
@@ -34,7 +34,7 @@ function renderDB(db) {
       </div>
       <div class="db-badges">
         <span class="badge badge-type">${db.type.split(' ')[0]}</span>
-        ${db.acid ? '<span class="badge badge-acid">ACID</span>' : '<span class="badge badge-noac">BASE</span>'}
+        ${{full:'<span class="badge badge-acid">ACID</span>', limited:'<span class="badge badge-noac">Limited txn</span>', none:'<span class="badge badge-noac">No ACID</span>'}[db.txn]}
         ${db.popular ? '<span class="badge badge-popular">Popular</span>' : ''}
         ${db.k8s ? '<span class="badge badge-cloud">K8s ✓</span>' : ''}
       </div>
@@ -76,6 +76,13 @@ function renderDB(db) {
         <div class="db-detail-label">Protocols</div>
         <div class="db-detail-content">${db.protocols.join(' · ')}</div>
       </div>
+      ${db.txnNote ? `<div class="db-detail-section"><div class="db-detail-label">Transactions</div><div class="db-detail-content">${db.txnNote}</div></div>` : ''}
+      <div class="db-actions" onclick="event.stopPropagation()">
+        <a href="${db.docs}" target="_blank" rel="noopener">Official docs ↗</a>
+        <button type="button" onclick="copyDbLink('${db.id}', this)">Copy link</button>
+        <button type="button" class="cmp-add" data-id="${db.id}" onclick="toggleCompare('${db.id}')">+ Compare</button>
+      </div>
+      <div class="db-verified">${db.verified ? 'Licence / service facts checked Dec 2026' : 'Check the official docs for current licence and versions'}</div>
     </div>
   </div>`;
 }
@@ -88,7 +95,7 @@ function renderMatrix(data) {
   <tr>
     <td><div class="matrix-db-name"><span>${db.icon}</span> ${db.name}</div></td>
     <td><span class="badge badge-type">${db.type.split('(')[0].trim()}</span></td>
-    <td>${db.acid ? '<span class="check">✓</span>' : '<span class="cross">✗</span>'}</td>
+    <td title="${db.txnNote}">${{full:'<span class="check">✓</span>', limited:'<span class="partial">~</span>', none:'<span class="cross">✗</span>'}[db.txn]}</td>
     <td>${db.hscale ? '<span class="check">✓</span>' : '<span class="partial">~</span>'}</td>
     <td>${db.k8s ? '<span class="check">✓</span>' : '<span class="cross">✗</span>'}</td>
     <td>${db.cloud ? '<span class="check">✓</span>' : '<span class="cross">✗</span>'}</td>
@@ -105,44 +112,55 @@ let activeCategory = 'all';
 let activeTag = 'all';
 let searchQuery = '';
 
+const normText = s => String(s).toLowerCase().replace(/[-_\/]/g, '');
+const catAlias = {keyvalue:'key value cache', timeseries:'time series', columnar:'wide column', vector:'vector ai embeddings', warehouse:'cloud warehouse analytics', relational:'sql rdbms', newsql:'distributed sql'};
+const dbIndex = {};
+databases.forEach(d => {
+  dbIndex[d.id] = normText([d.id, d.name, d.tagline, d.category, catAlias[d.category]||'', d.type, d.bestFor, d.description,
+    d.usecases.join(' '), d.protocols.join(' '), d.license, d.k8sOp, d.cloudServices,
+    d.txn === 'full' ? 'acid transactions' : '', d.opensource ? 'open source' : ''].join(' '));
+});
+
 function filterByCategory(cat) {
   activeCategory = cat;
-  document.querySelectorAll('.universe-card').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+  document.querySelectorAll('.universe-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.cat === cat);
+    c.setAttribute('aria-pressed', String(c.dataset.cat === cat));
+  });
   applyFilters();
 }
 
 function filterTag(btn, tag) {
   activeTag = tag;
-  document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#encyclopedia .filter-tag').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   applyFilters();
 }
 
 function searchDBs(query) {
-  searchQuery = query.toLowerCase();
+  searchQuery = query.trim();
   applyFilters();
 }
 
 function applyFilters() {
+  const words = searchQuery.split(/\s+/).map(normText).filter(Boolean);
+  let shown = 0;
   document.querySelectorAll('.db-card').forEach(card => {
     const catMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-    const tagMatch = activeTag === 'all' ||
-      (activeTag === 'acid' && card.dataset.acid === 'true') ||
-      (activeTag === 'cloud' && card.dataset.cloud === 'true') ||
-      (activeTag === 'popular' && card.dataset.popular === 'true') ||
-      (activeTag === 'k8s' && card.dataset.k8s === 'true') ||
-      (activeTag === 'open' && card.dataset.opensource === 'true');
-    const searchMatch = !searchQuery ||
-      card.dataset.name.includes(searchQuery) ||
-      card.dataset.tagline.includes(searchQuery) ||
-      card.dataset.bestfor.includes(searchQuery) ||
-      card.dataset.category.includes(searchQuery);
-    card.style.display = (catMatch && tagMatch && searchMatch) ? '' : 'none';
+    const key = {acid:'acid', cloud:'cloud', popular:'popular', k8s:'k8s', open:'opensource'}[activeTag];
+    const tagMatch = !key || card.dataset[key] === 'true';
+    const searchMatch = words.every(w => dbIndex[card.dataset.id].includes(w));
+    const show = catMatch && tagMatch && searchMatch;
+    card.style.display = show ? '' : 'none';
+    if (show) shown++;
   });
+  const count = document.getElementById('db-count');
+  if (count) count.textContent = shown ? `${shown} of ${databases.length} databases` : 'No database matches. Clear the search or pick "All".';
 }
 
 function toggleCard(card) {
-  card.classList.toggle('open');
+  const open = card.classList.toggle('open');
+  card.setAttribute('aria-expanded', String(open));
 }
 
 // ===== MATRIX FILTER =====
@@ -153,18 +171,35 @@ function matrixFilter(btn, type) {
   if (type === 'relational') filtered = matrixData.filter(d => d.category === 'relational');
   else if (type === 'nosql') filtered = matrixData.filter(d => d.category !== 'relational' && d.category !== 'newsql');
   else if (type === 'cloud') filtered = matrixData.filter(d => d.cloud);
-  renderMatrix(filtered);
+  matrixShown = filtered;
+  drawMatrix();
+}
+
+const matrixSort = {field:null, dir:1};
+let matrixShown = matrixData;
+const txnRank = {full:2, limited:1, none:0};
+const matrixKey = {
+  name: d => d.name, type: d => d.type, acid: d => txnRank[d.txn], hscale: d => +d.hscale,
+  k8s: d => +d.k8s, cloud: d => +d.cloud, open: d => +d.opensource, best: d => d.bestFor
+};
+
+function drawMatrix() {
+  const key = matrixKey[matrixSort.field];
+  const rows = [...matrixShown];
+  if (key) rows.sort((a, b) => {
+    const x = key(a), y = key(b);
+    const c = typeof x === 'number' ? y - x : x.localeCompare(y);   // yes-first for flags
+    return (c || a.name.localeCompare(b.name)) * matrixSort.dir;
+  });
+  renderMatrix(rows);
+  document.querySelectorAll('#matrix-table th').forEach(th =>
+    th.setAttribute('aria-sort', th.dataset.sort === matrixSort.field ? (matrixSort.dir > 0 ? 'ascending' : 'descending') : 'none'));
 }
 
 function sortMatrix(field) {
-  const body = document.getElementById('matrix-body');
-  const rows = Array.from(body.querySelectorAll('tr'));
-  rows.sort((a,b) => {
-    const aVal = a.querySelector('td').textContent.trim();
-    const bVal = b.querySelector('td').textContent.trim();
-    return aVal.localeCompare(bVal);
-  });
-  rows.forEach(r => body.appendChild(r));
+  matrixSort.dir = matrixSort.field === field ? -matrixSort.dir : 1;
+  matrixSort.field = field;
+  drawMatrix();
 }
 
 // ===== CHEATSHEETS =====

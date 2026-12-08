@@ -1,10 +1,12 @@
 # DB Encyclopedia
 
-> A complete, offline-first database reference — 44 databases, 211 quiz questions, 16 tutorials, 13 interactive tools, and a transaction isolation visualizer.
+> An offline-first database reference — 44 databases, 8 step-through animations, 12 incident playbooks, 13 real-world incident write-ups, 207 quiz questions and 12 tools.
 
 **Live:** https://db.eknathalabs.com
 
-Part of the [EknathaLabs](https://github.com/eknatha) ecosystem. Zero external dependencies. No build step. No tracking. Works fully offline once loaded.
+Part of the [EknathaLabs](https://github.com/eknatha) ecosystem. No libraries, no build step, no cookies, no ads, no analytics. Works offline after the first visit.
+
+**One external request:** an anonymous visit counter (hits.sh), loaded once per page view on the live domain only, with no referrer. As with any web request, that service sees the visitor's IP address.
 
 ---
 
@@ -12,8 +14,15 @@ Part of the [EknathaLabs](https://github.com/eknatha) ecosystem. Zero external d
 
 | Section | Contents |
 |---|---|
-| **Encyclopedia** | 44 database profiles across 10 families |
-| **Comparison Matrix** | 18 databases, sortable across 11 dimensions |
+| **Encyclopedia** | 44 database profiles across 10 families, shareable links, compare up to 3 |
+| **Animations** | Query path, WAL recovery, MVCC, replication, Raft, B-tree vs LSM, sharding, HNSW |
+| **Incident Playbooks** | 12: symptom, diagnose, fix, prevent |
+| **Real-world Incidents** | 13 public incidents with sources and lessons |
+| **Break-it Labs** | 5 decision exercises |
+| **Zero-downtime** | Expand/contract and major upgrades |
+| **Terraform Starters** | AWS and Azure |
+| **Search** | `Ctrl+K` across everything |
+| **Comparison Matrix** | 18 databases, 8 sortable columns |
 | **Decision Wizard** | Guided database selection by workload |
 | **AI Advisor** | Offline rule-based recommendation engine |
 | **Cloud Services** | Managed offerings across AWS / Azure / GCP |
@@ -23,8 +32,8 @@ Part of the [EknathaLabs](https://github.com/eknatha) ecosystem. Zero external d
 | **Query Explainer** | Plain-English SQL breakdown |
 | **Glossary** | 73 terms |
 | **Isolation Lab** | Step-through transaction anomaly visualizer |
-| **Quiz** | 211 questions across 9 categories |
-| **Daily Challenge** | 29 challenges with streak tracking |
+| **Quiz** | 207 questions across 9 categories, options shuffled each run |
+| **Daily Challenge** | 8 challenges with streak tracking |
 | **Data Type Picker** | Choose the right column type |
 | **Tools** | 12 interactive calculators and planners |
 
@@ -32,7 +41,7 @@ Part of the [EknathaLabs](https://github.com/eknatha) ecosystem. Zero external d
 
 Dark by default, with a light theme toggled from the nav. Resolution order: saved choice → OS `prefers-color-scheme` → dark. The choice persists in `localStorage`; if storage is unavailable the toggle still works for the session.
 
-An inline snippet in `<head>` applies the theme before first paint, so there is no flash of the wrong theme on load. All colour is defined as CSS custom properties on `:root` and overridden under `[data-theme="light"]` — accents keep their hue across themes so the isolation lab and badges retain their semantic colour coding. Both palettes pass WCAG AA (light: 27/27 text-on-surface pairs).
+An inline snippet in `<head>` applies the theme before first paint, so there is no flash of the wrong theme on load. All colour is defined as CSS custom properties on `:root` and overridden under `[data-theme="light"]` — accents keep their hue across themes so the isolation lab and badges retain their semantic colour coding.
 
 ---
 
@@ -62,17 +71,17 @@ Behaviour reflects **PostgreSQL** semantics — including the details most refer
 
 ---
 
-## Quiz — 211 Questions
+## Quiz — 207 Questions
 
 | Category | Count |
 |---|---|
-| SQL & Relational | 30 |
-| NoSQL | 25 |
+| SQL & Relational | 29 |
+| NoSQL | 23 |
 | Performance | 25 |
 | Transactions & Isolation | 25 |
 | Vector & AI | 25 |
 | K8s & Operators | 21 |
-| Replication & HA | 20 |
+| Replication & HA | 19 |
 | Cloud & Warehouse | 20 |
 | Security & Ops | 20 |
 
@@ -80,10 +89,27 @@ Every question ships with a detailed explanation, not just an answer key.
 
 ---
 
+## Animation Rules
+
+1. Motion only to explain a change of state.
+2. A colour always means the same thing: blue read, amber write, dashed purple uncommitted, green done, dotted red failed. Each also has a symbol or line style.
+3. Nothing autoplays. With reduced motion on, animations become step-by-step.
+4. SVG and CSS only, no libraries.
+
+## Maintaining
+
+- Add or rename a file → add it to `ASSETS` in `sw.js` and bump `CACHE`.
+- New incident → `js/data/incidents.js`, always with a source URL.
+- New animation → a scene in `js/anim/scenes.js`.
+
+## Accuracy
+
+Licence and service-status updates were checked in December 2026 for Redis, Elasticsearch, CockroachDB, MongoDB and MariaDB; other profiles have not been re-verified. Check official docs before relying on a detail.
+
 ## Design Principles
 
-- **Offline-first** — no CDNs, no external fonts, no runtime fetches
-- **Themeable** — dark (default) and light, both WCAG AA; all colour flows through CSS custom properties
+- **Offline-first** — no CDNs or external fonts; `sw.js` caches every file (the visit counter is the one exception to "no external requests")
+- **Themeable** — dark (default) and light, all colour flows through CSS custom properties
 - **Zero dependencies** — vanilla JS, no framework, no bundler
 - **Data/logic separation** — content lives in `js/data/`, behaviour in modules
 - **Progressive enhancement** — every section degrades gracefully in isolation
